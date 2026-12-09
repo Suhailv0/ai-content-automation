@@ -1,0 +1,75 @@
+from datetime import datetime
+
+
+def generate_content(topic):
+
+    script = f"""
+VIDEO HOOK:
+Want to learn something interesting about {topic}?
+
+MAIN CONTENT:
+Today, we are exploring {topic}.
+Discover why it matters and what makes it interesting.
+
+ENDING:
+Follow for more interesting videos!
+"""
+
+    caption = (
+        f"Discover something new about {topic}! "
+        "Follow for more content."
+    )
+
+    hashtags = [
+        "#Shorts",
+        "#YouTubeShorts",
+        "#InstagramReels",
+        "#" + topic.replace(" ", ""),
+        "#ContentCreation"
+    ]
+
+    return script, caption, hashtags
+
+
+def main():
+
+    print("\nAI CONTENT AUTOMATION TOOLKIT")
+    print("=" * 35)
+
+    topic = input("\nEnter your video topic: ").strip()
+
+    if not topic:
+        print("Please enter a valid topic.")
+        return
+
+    script, caption, hashtags = generate_content(topic)
+
+    result = f"""
+AI CONTENT GENERATOR
+Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}
+
+TOPIC:
+{topic}
+
+VIDEO SCRIPT:
+{script}
+
+CAPTION:
+{caption}
+
+HASHTAGS:
+{' '.join(hashtags)}
+"""
+
+    print(result)
+
+    filename = "generated_content.txt"
+
+    with open(filename, "w", encoding="utf-8") as file:
+        file.write(result)
+
+    print(f"\nContent saved to {filename}")
+
+
+if __name__ == "__main__":
+    main()
